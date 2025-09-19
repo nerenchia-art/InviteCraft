@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>InviteCraft | Elegant Custom Invitations</title>
+  <meta name="description" content="Order elegant, personalized invitations for weddings, birthdays, and special events.">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Base Styles */
+    body {
+      margin:0;
+      font-family:'Roboto', sans-serif;
+      color:#3b2e2e;
+      background:#fdfcf7;
+      line-height:1.6;
+    }
+
+    a {text-decoration:none; color:inherit;}
+
+    /* Header / Hero */
+    header {
+      position:relative;
+      background:linear-gradient(135deg,#c1a87d,#9b7d55);
+      color:#fff;
+      text-align:center;
+      padding:100px 20px 60px 20px;
+      overflow:hidden;
+    }
+    header h1 {
+      font-family:'Playfair Display', serif;
+      font-size:48px;
+      margin:0;
+      letter-spacing:2px;
+      animation:fadeInDown 1s ease;
+    }
+    header p {
+      font-size:18px;
+      margin:15px 0 0;
+      animation:fadeInUp 1s ease 0.5s forwards;
+      opacity:0;
+    }
+    nav {
+      margin-top:30px;
+      animation:fadeIn 2s ease forwards;
+      opacity:0;
+    }
+    nav a {
+      color:white;
+      margin:0 14px;
+      font-weight:bold;
+      font-size:16px;
+      position:relative;
+    }
+    nav a::after {
+      content:'';
+      display:block;
+      height:2px;
+      width:0;
+      background:white;
+      transition:0.3s;
+      position:absolute;
+      bottom:-4px;
+      left:0;
+    }
+    nav a:hover::after { width:100%; }
+
+    /* Animations */
+    @keyframes fadeInDown { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+    @keyframes fadeInUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+    /* Containers */
+    .container {
+      max-width:900px;
+      margin:40px auto;
+      padding:40px;
+      border-radius:12px;
+      background:#fff8f0;
+      box-shadow:0 8px 25px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .container:hover { transform: translateY(-5px); }
+
+    h2 {
+      margin-top:0;
+      color:#6b4e2e;
+      font-family:'Playfair Display', serif;
+      font-size:32px;
+      border-bottom:3px solid #d4b483;
+      padding-bottom:8px;
+    }
+
+    p { font-size:16px; }
+
+    /* Images */
+    .image-row {text-align:center;margin-top:25px;}
+    .image-row img {
+      width:220px;
+      margin:10px;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .image-row img:hover { transform:scale(1.05); box-shadow:0 10px 25px rgba(0,0,0,0.25); }
+
+    /* Pricing Cards */
+    .pricing { display:grid; grid-template-columns:1fr 1fr; gap:30px; margin:30px 0; }
+    .price-card {
+      padding:25px;
+      border-radius:12px;
+      background:#fff;
+      border-left:5px solid #c1a87d;
+      box-shadow:0 6px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .price-card:hover { transform: translateY(-5px); box-shadow:0 12px 30px rgba(0,0,0,0.15);}
+    .price-card h3 { color:#6b4e2e; margin-bottom:10px; font-family:'Playfair Display', serif; }
+    .price-card strong { color:#9b7d55; font-size:22px; }
+    .price-card ul { margin:10px 0 0 20px; }
+
+    @media (max-width: 700px){ .pricing { grid-template-columns:1fr; } }
+
+    /* Form */
+    form input, form select, form textarea {
+      width:100%;
+      padding:14px;
+      margin-bottom:16px;
+      border:1px solid #d4b483;
+      border-radius:10px;
+      font-family:inherit;
+      background:#fff;
+      color:#3b2e2e;
+      transition: all 0.3s ease;
+    }
+    form input:focus, form select:focus, form textarea:focus { border-color:#9b7d55; outline:none; box-shadow:0 0 10px rgba(155,125,85,0.3);}
+    button {
+      padding:14px 25px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      background:linear-gradient(120deg,#c1a87d,#9b7d55);
+      color:#fff;
+      font-weight:bold;
+      font-size:16px;
+      transition: all 0.3s ease;
+    }
+    button:hover { transform:scale(1.05); }
+
+    /* Testimonials */
+    .testimonial {
+      font-style:italic;
+      background:#f8f0e0;
+      padding:20px;
+      margin:15px 0;
+      border-left:5px solid #c1a87d;
+      border-radius:10px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+    .testimonial:hover { transform:translateX(5px); }
+
+    /* Footer */
+    footer { text-align:center; color:#6b4e2e; font-size:14px; margin:40px 0; font-style:italic; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>InviteCraft</h1>
+    <p>Turning Your Events Into Elegant Memories</p>
+    <nav>
+      <a href="#pricing">Pricing</a>
+      <a href="#request">Request</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="container" id="about">
+    <h2>Welcome</h2>
+    <p>At <strong>InviteCraft</strong>, I craft personalized, elegant invitations tailored to your special moments. From birthdays to weddings, each design is a unique piece of art that reflects your vision. Expect creativity, attention to detail, and a touch of luxury in every invitation.</p>
+    <div class="image-row">
+      <img src="birthday-invite.jpg" alt="Birthday Invitation">
+      <img src="wedding-invite.jpg" alt="Wedding Invitation">
+      <img src="baby-shower-invite.jpg" alt="Baby Shower Invitation">
+    </div>
+  </div>
+
+  <div class="container" id="pricing">
+    <h2>Pricing</h2>
+    <div class="pricing">
+      <div class="price-card">
+        <h3>General Events</h3>
+        <p>Birthdays, baby showers, work events, holiday parties, graduations, and more.</p>
+        <strong>$10 AUD</strong>
+        <ul>
+          <li>Custom design tailored to your event</li>
+          <li>Unlimited revisions until satisfied</li>
+          <li>Digital file delivery (PDF/JPG)</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>Weddings & Premium</h3>
+        <p>Weddings, engagements, anniversaries, and formal events.</p>
+        <strong>$15 AUD</strong>
+        <ul>
+          <li>Elegant custom design</li>
+          <li>Unlimited revisions until satisfied</li>
+          <li>Digital file delivery (PDF/JPG)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="request">
+    <h2>Send Your Request</h2>
+    <p>Fill out the form below to start creating your custom invitation. You’ll receive updates via email throughout the design process.</p>
+    <form action="https://formspree.io/f/mldwqjko" method="POST" enctype="multipart/form-data">
+      <input type="text" name="name" placeholder="Your Full Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="tel" name="phone" placeholder="Your Phone Number (optional)">
+      <select name="event_type" required>
+        <option value="">Select Event Type</option>
+        <option>Birthday</option>
+        <option>Baby Shower</option>
+        <option>Work Event</option>
+        <option>Wedding</option>
+        <option>Engagement</option>
+        <option>Anniversary</option>
+        <option>Graduation</option>
+        <option>Holiday Party</option>
+        <option>Christening</option>
+        <option>Housewarming</option>
+        <option>Other</option>
+      </select>
+      <select name="theme_style">
+        <option value="">Select a Theme</option>
+        <option>Elegant</option>
+        <option>Rustic</option>
+        <option>Modern</option>
+        <option>Vintage</option>
+        <option>Floral</option>
+        <option>Minimalist</option>
+      </select>
+      <input type="text" name="color_scheme" placeholder="Preferred Colors">
+      <input type="date" name="event_date" placeholder="Event Date" required>
+      <input type="number" name="guest_count" placeholder="Number of Guests" min="1" required>
+      <input type="text" name="venue" placeholder="Event Venue (optional)">
+      <textarea name="wording" rows="3" placeholder="Invitation wording or key text"></textarea>
+      <textarea name="details" rows="5" placeholder="Additional details (special requests, inspiration, or notes)" required></textarea>
+      <input type="file" name="reference_image" accept="image/*">
+      <button type="submit">Submit Request</button>
+    </form>
+  </div>
+
+  <div class="container" id="testimonials">
+    <h2>Testimonials</h2>
+    <div class="testimonial">"The invitations were stunning! Exactly what I imagined." — Sarah W.</div>
+    <div class="testimonial">"Fast, professional, and beautiful designs!" — James K.</div>
+    <div class="testimonial">"The color scheme matched our wedding perfectly." — Emily R.</div>
+  </div>
+
+  <div class="container" id="contact">
+    <h2>Contact</h2>
+    <p>Have questions or special requests? Reach out via the form above. Typical turnaround is 1–5 days. I’ll keep you updated to ensure your invitation is perfect.</p>
+  </div>
+
+  <footer>
+    <p>© <span id="year"></span> InviteCraft — Elegant invitations in cream, brown, and gold</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
